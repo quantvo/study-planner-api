@@ -28,6 +28,8 @@ public class NoteController {
         return "Hei, API-et fungerer!";
     }
 
+    private long nextId = 3L;
+
     List<Note> notes = new ArrayList<>(); // Oppretter en liste for å lagre notater.
 
     @GetMapping("/notes") // Denne annotasjonen forteller Spring Boot at metoden getNotes() skal håndtere HTTP GET-forespørsler til URL-en "/notes".
@@ -40,8 +42,9 @@ public class NoteController {
         if (note.title() == null || note.title().isBlank() || note.content() == null || note.content().isBlank()) { // Sjekker om tittelen eller innholdet til notatet er null.
             return ResponseEntity.badRequest().build(); // Returnerer en HTTP 400 Bad Request hvis tittelen eller innholdet er null.
         }
-        notes.add(note); // Legger til det nye notatet i listen.
-        return ResponseEntity.status(HttpStatus.CREATED).body(note); // Returnerer det nylig opprettede notatet som svar på forespørselen.
+        Note newNote = new Note(nextId++, note.title(), note.content()); // Oppretter et nytt Note-objekt med en unik ID, tittelen og innholdet fra det mottatte notatet.
+        notes.add(newNote); // Legger det nye notatet til i listen over notater.
+        return ResponseEntity.status(HttpStatus.CREATED).body(newNote); // Returnerer en HTTP 201 Created-respons med det nye notatet som svar på forespørselen.
     }
 
     @GetMapping("/notes/{id}") // Denne annotasjonen forteller Spring Boot at metoden getNoteById() skal håndtere HTTP GET-forespørsler til URL-en "/notes/{id}".
