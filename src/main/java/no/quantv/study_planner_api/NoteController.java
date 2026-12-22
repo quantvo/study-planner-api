@@ -37,6 +37,9 @@ public class NoteController {
     
     @PostMapping("/notes") // Denne annotasjonen forteller Spring Boot at metoden createNote() skal håndtere HTTP POST-forespørsler til URL-en "/notes".
     public ResponseEntity<Note> createNote(@RequestBody Note note) { // Denne metoden tar imot et Note-objekt som parameter og legger det til i listen over notater.
+        if (note.title() == null || note.title().isBlank() || note.content() == null || note.content().isBlank()) { // Sjekker om tittelen eller innholdet til notatet er null.
+            return ResponseEntity.badRequest().build(); // Returnerer en HTTP 400 Bad Request hvis tittelen eller innholdet er null.
+        }
         notes.add(note); // Legger til det nye notatet i listen.
         return ResponseEntity.status(HttpStatus.CREATED).body(note); // Returnerer det nylig opprettede notatet som svar på forespørselen.
     }
