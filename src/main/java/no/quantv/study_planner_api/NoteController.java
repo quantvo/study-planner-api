@@ -1,8 +1,10 @@
 package no.quantv.study_planner_api;
 
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -34,5 +36,21 @@ public class NoteController {
     public Note createNote(@RequestBody Note note) { // Denne metoden tar imot et Note-objekt som parameter og legger det til i listen over notater.
         notes.add(note); // Legger til det nye notatet i listen.
         return note; // Returnerer det nylig opprettede notatet som svar på forespørselen.
+    }
+
+    @GetMapping("/notes/{id}") // Denne annotasjonen forteller Spring Boot at metoden getNoteById() skal håndtere HTTP GET-forespørsler til URL-en "/notes/{id}".
+    public Note getNoteById(@PathVariable Long id) { // Denne metoden tar imot en Long-verdi som parameter og returnerer notatet med det spesifikke ID-en.
+        for (Note note : notes) { // Itererer gjennom listen over notater.
+            if (note.id().equals(id)) { // Sjekker om ID-en til notatet matcher den spesifikke ID-en som ble sendt inn.
+                return note; // Returnerer notatet hvis ID-en matcher.
+            }
+        }
+        return null; // Returnerer null hvis ingen notat med den spesifikke ID-en ble funnet.
+    }
+
+    @DeleteMapping("/notes/{id}") // Denne annotasjonen forteller Spring Boot at metoden deleteNoteById() skal håndtere HTTP DELETE-forespørsler til URL-en "/notes/{id}".
+    public String deleteNoteById(@PathVariable Long id) { // Denne metoden tar imot en Long-verdi som parameter og sletter notatet med det spesifikke ID-en.
+        notes.removeIf(note -> note.id().equals(id)); // Fjerner notatet fra listen hvis ID-en matcher den spesifikke ID-en som ble sendt inn.
+        return "Notatet med ID " + id + " er slettet."; // Returnerer en bekreftelsesmelding om at notatet er slettet.
     }
 }
