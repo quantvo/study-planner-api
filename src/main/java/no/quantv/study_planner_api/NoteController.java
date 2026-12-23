@@ -4,6 +4,7 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 
 import org.springframework.http.ResponseEntity;
@@ -61,5 +62,20 @@ public class NoteController {
     public String deleteNoteById(@PathVariable Long id) { // Denne metoden tar imot en Long-verdi som parameter og sletter notatet med det spesifikke ID-en.
         notes.removeIf(note -> note.id().equals(id)); // Fjerner notatet fra listen hvis ID-en matcher den spesifikke ID-en som ble sendt inn.
         return "Notatet med ID " + id + " er slettet."; // Returnerer en bekreftelsesmelding om at notatet er slettet.
+    }
+
+    @PutMapping("/notes/{id}") // Denne annotasjonen forteller Spring Boot at metoden updateNoteById() skal håndtere HTTP PUT-forespørsler til URL-en "/notes/{id}".
+    public ResponseEntity<Note> updateNoteById(@PathVariable Long id, @RequestBody Note note) { // Denne metoden tar imot en Long-verdi og et Note-objekt som parametere og oppdaterer notatet med det spesifikke ID-en.
+        for (int i = 0; i < notes.size(); i++) { // Itererer gjennom listen over notater.
+            if (notes.get(i).id().equals(id)) { // Sjekker om ID-en til notatet matcher den spesifikke ID-en som ble sendt inn.
+                if (note.title() == null || note.title().isBlank() || note.content() == null || note.content().isBlank()) { // Sjekker om tittelen eller innholdet til notatet er null.
+                    return ResponseEntity.badRequest().build(); // Returnerer en HTTP 400 Bad Request hvis tittelen eller innholdet er null.
+                }
+                Note updatedNote = new Note(id, note.title(), note.content()); // Oppretter et nytt Note-objekt med den spesifikke ID-en, tittelen og innholdet fra det mottatte notatet.
+                notes.set(i, updatedNote); // Oppdaterer notatet i listen med det nye notatet.
+                return ResponseEntity.ok(updatedNote); // Returnerer det oppdaterte notatet som svar på forespørselen.
+            }
+        }
+        return ResponseEntity.notFound().build(); // Returnerer 404 NotFound hvis ingen notat med den spesifikke ID-en ble funnet.
     }
 }
