@@ -63,6 +63,9 @@ public class NoteController {
 
     @PutMapping("/notes/{id}") // Denne annotasjonen forteller Spring Boot at metoden updateNoteById() skal håndtere HTTP PUT-forespørsler til URL-en "/notes/{id}".
     public ResponseEntity<Note> updateNoteById(@PathVariable Long id, @RequestBody Note note) { // Denne metoden tar imot en Long-verdi og et Note-objekt som parametere og oppdaterer notatet med det spesifikke ID-en.
+        if (isInvalid(note)) { // Sjekker om tittelen eller innholdet til notatet er null.
+            return ResponseEntity.badRequest().build(); // Returnerer en HTTP 400 Bad Request hvis tittelen eller innholdet er null.
+        }
         Note updatedNote = noteService.updateNoteById(id, note); // Bruker NoteService til å oppdatere notatet med det spesifikke ID-en.
         if (updatedNote != null) {
             return ResponseEntity.ok(updatedNote); // Returnerer det oppdaterte notatet hvis ID-en matcher.
