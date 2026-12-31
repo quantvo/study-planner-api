@@ -3,13 +3,16 @@ package no.quantv.study_planner_api;
 import java.time.LocalDate;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
 
 @Entity
 public class Task {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+    @NotBlank(message = "Title is required")
     private String title;
+    @NotBlank(message = "Course code is required")
     private String courseCode;
     private LocalDate dueDate;
     @Enumerated(EnumType.STRING)
