@@ -74,6 +74,6 @@ public class NoteController {
     }
 
     private boolean isInvalid(Note note) { // Denne hjelpemetoden tar imot et Note-objekt som parameter og sjekker om det er ugyldig.
-        return note == null || note.title() == null || note.title().isBlank() || note.content() == null || note.content().isBlank(); // Returnerer true hvis tittelen eller innholdet til notatet er null, ellers false.
+        return note == null || note.getTitle() == null || note.getTitle().isBlank() || note.getContent() == null || note.getContent().isBlank(); // Returnerer true hvis tittelen eller innholdet til notatet er null, ellers false.
     }
 }
