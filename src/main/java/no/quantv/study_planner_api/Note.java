@@ -1,7 +1,5 @@
 package no.quantv.study_planner_api;
 
-import org.springframework.context.annotation.Primary;
-
 import jakarta.persistence.*;
 import jakarta.persistence.Id;
 
