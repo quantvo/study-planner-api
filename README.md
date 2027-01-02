@@ -104,8 +104,6 @@ Required fields are validated with `@NotBlank` and `@Valid`. Errors return `400 
 
 ## Planned Improvements
 
-## Planned Improvements
-
 - **DTOs & input hardening:** Separate request/response DTOs from JPA entities to prevent mass assignment, and add `@Size` limits on text fields.
 - **PostgreSQL storage:** Migrate from in-memory H2 to a persistent PostgreSQL database with a dedicated non-superuser role and environment-variable credentials.
 - **Automated testing:** Add JUnit and `MockMvc` tests to verify service rules, CRUD endpoints, and validation errors (keeping H2 for tests).
